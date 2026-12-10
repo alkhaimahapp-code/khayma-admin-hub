@@ -48,6 +48,7 @@ export function OrderItemsTable({ items }: OrderItemsTableProps) {
             <TableHead className="text-right">المنتج</TableHead>
             <TableHead className="text-right">السعر</TableHead>
             <TableHead className="text-right">الكمية</TableHead>
+            <TableHead className="text-right">الضريبة</TableHead>
             <TableHead className="text-left">الإجمالي</TableHead>
           </TableRow>
         </TableHeader>
@@ -102,6 +103,11 @@ export function OrderItemsTable({ items }: OrderItemsTableProps) {
                   </span>
                 </TableCell>
 
+                {/* Line tax */}
+                <TableCell className="text-muted-foreground">
+                  {formatCurrency(item.tax_total ?? 0)}
+                </TableCell>
+
                 {/* Line total */}
                 <TableCell className="text-left font-semibold">
                   {formatCurrency(item.price * item.quantity)}
@@ -113,7 +119,7 @@ export function OrderItemsTable({ items }: OrderItemsTableProps) {
 
         <TableFooter>
           <TableRow>
-            <TableCell colSpan={4} className="text-right font-semibold">
+            <TableCell colSpan={5} className="text-right font-semibold">
               المجموع الفرعي للمنتجات
             </TableCell>
             <TableCell className="text-left font-bold text-primary">

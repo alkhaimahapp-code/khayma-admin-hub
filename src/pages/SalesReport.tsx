@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
-import { DollarSign, ShoppingCart, Package } from 'lucide-react';
+import { DollarSign, Receipt, ShoppingCart, Package } from 'lucide-react';
 import { useLayout } from '@/contexts/LayoutContext';
 
 const periodOptions: { value: ReportPeriod; label: string }[] = [
@@ -34,6 +34,7 @@ export default function SalesReport() {
   const totals = useMemo(
     () => ({
       revenue: data.reduce((sum, item) => sum + item.total_revenue, 0),
+      tax: data.reduce((sum, item) => sum + item.total_tax, 0),
       orders: data.reduce((sum, item) => sum + item.orders_count, 0),
       products: data.reduce((sum, item) => sum + item.products_count, 0),
     }),
@@ -84,12 +85,18 @@ export default function SalesReport() {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <StatsCard
             title="إجمالي الإيرادات"
             value={isLoading ? '—' : `${totals.revenue.toLocaleString('ar-SA')} ر.س`}
             icon={DollarSign}
             variant="success"
+          />
+          <StatsCard
+            title="إجمالي الضريبة"
+            value={isLoading ? '—' : `${totals.tax.toLocaleString('ar-SA')} ر.س`}
+            icon={Receipt}
+            variant="default"
           />
           <StatsCard
             title="إجمالي الطلبات"
@@ -112,6 +119,7 @@ export default function SalesReport() {
               <TableRow>
                 <TableHead className="text-right">الفترة</TableHead>
                 <TableHead className="text-right">الإيرادات</TableHead>
+                <TableHead className="text-right">الضريبة</TableHead>
                 <TableHead className="text-right">عدد الطلبات</TableHead>
                 <TableHead className="text-right">عدد المنتجات</TableHead>
               </TableRow>
@@ -120,7 +128,7 @@ export default function SalesReport() {
               {isLoading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <TableRow key={i}>
-                    {Array.from({ length: 4 }).map((__, j) => (
+                    {Array.from({ length: 5 }).map((__, j) => (
                       <TableCell key={j}>
                         <Skeleton className="h-4 w-24" />
                       </TableCell>
@@ -129,7 +137,7 @@ export default function SalesReport() {
                 ))
               ) : paginatedItems.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={4} className="py-12 text-center text-muted-foreground">
+                  <TableCell colSpan={5} className="py-12 text-center text-muted-foreground">
                     لا توجد بيانات للفترة المحددة
                   </TableCell>
                 </TableRow>
@@ -138,6 +146,7 @@ export default function SalesReport() {
                   <TableRow key={item.period}>
                     <TableCell className="font-medium">{item.period}</TableCell>
                     <TableCell>{item.total_revenue.toLocaleString('ar-SA')} ر.س</TableCell>
+                    <TableCell>{item.total_tax.toLocaleString('ar-SA')} ر.س</TableCell>
                     <TableCell>{item.orders_count.toLocaleString('ar-SA')}</TableCell>
                     <TableCell>{item.products_count.toLocaleString('ar-SA')}</TableCell>
                   </TableRow>

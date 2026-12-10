@@ -56,6 +56,8 @@ export interface OrderItem {
   product_variation_id: number;
   quantity: number;
   price: number;
+  tax: number;
+  tax_total: number;
   product?: {
     id: number;
     name_ar: string;

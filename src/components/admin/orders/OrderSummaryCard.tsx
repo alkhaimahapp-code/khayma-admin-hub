@@ -122,9 +122,7 @@ export function OrderSummaryCard({ order }: OrderSummaryCardProps) {
         {order.total_discount > 0 && (
           <FinancialRow label="الخصم" value={`- ${formatCurrency(order.total_discount)}`} />
         )}
-        {order.tax > 0 && (
-          <FinancialRow label="الضريبة" value={formatCurrency(order.tax)} />
-        )}
+        <FinancialRow label="الضريبة" value={formatCurrency(order.tax)} />
         <FinancialRow label="الإجمالي" value={formatCurrency(order.total)} isTotal />
       </div>
 
