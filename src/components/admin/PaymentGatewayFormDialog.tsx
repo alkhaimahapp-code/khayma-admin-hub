@@ -27,6 +27,7 @@ const GATEWAY_PROVIDERS = [
   { value: "tabby", label: "تابي" },
   { value: "tamara", label: "تمارا" },
   { value: "myfatoorah", label: "ماي فاتورة" },
+  { value: "myfatoorah_applepay", label: "Apple Pay (زرار مستقل - ماي فاتورة)" },
 ];
 
 interface PaymentGatewayFormDialogProps {
