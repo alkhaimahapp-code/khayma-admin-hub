@@ -11,7 +11,6 @@ export const initialVariationForm: VariationFormData = {
   price: "",
   stock_quantity: "",
   is_active: true,
-  tax: "",
   offer: "",
   offer_started_date: "",
   offer_expired_date: "",
@@ -88,7 +87,6 @@ export function useVariationManagement(productId: number) {
           price: variation.price.toString(),
           stock_quantity: variation.stock_quantity.toString(),
           is_active: variation.is_active,
-          tax: variation.tax ? variation.tax.toString() : "",
           offer: variation.offer ? Math.round((variation.price - variation.offer) * 100) / 100 + "" : "",
           offer_started_date: variation.offer_started_date
             ? variation.offer_started_date.split("T")[0]
@@ -158,7 +156,6 @@ export function useVariationManagement(productId: number) {
         price: parseFloat(variationForm.price),
         stock_quantity: parseInt(variationForm.stock_quantity),
         is_active: variationForm.is_active,
-        tax: variationForm.tax ? parseFloat(variationForm.tax) : 0,
       };
 
       if (variationForm.offer) {

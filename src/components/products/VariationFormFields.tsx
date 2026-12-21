@@ -18,7 +18,6 @@ export interface VariationFormData {
   price: string;
   stock_quantity: string;
   is_active: boolean;
-  tax: string;
   offer: string;
   offer_started_date: string;
   offer_expired_date: string;
@@ -131,8 +130,8 @@ export function VariationFormFields({
         {errors.sku && <p className="text-sm text-destructive">{errors.sku}</p>}
       </div>
 
-      {/* Price, Stock, and Tax */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* Price and Stock */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="price">
             السعر (ر.س) <span className="text-destructive">*</span>
@@ -170,20 +169,6 @@ export function VariationFormFields({
           {errors.stock_quantity && (
             <p className="text-sm text-destructive">{errors.stock_quantity}</p>
           )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="tax">الضريبة (ر.س)</Label>
-          <Input
-            id="tax"
-            type="number"
-            min="0"
-            step="0.01"
-            value={formData.tax}
-            onChange={(e) => onChange("tax", e.target.value)}
-            placeholder="0.00"
-            disabled={isSubmitting}
-          />
         </div>
       </div>
 
